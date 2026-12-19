@@ -1,0 +1,41 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.anatero.kmp:settings>
+abstract interface com.anatero.kmp.settings/Store { // com.anatero.kmp.settings/Store|null[0]
+    abstract fun get(kotlin/String): kotlin/String? // com.anatero.kmp.settings/Store.get|get(kotlin.String){}[0]
+    abstract fun observe(kotlin/String): kotlinx.coroutines.flow/StateFlow<kotlin/String?> // com.anatero.kmp.settings/Store.observe|observe(kotlin.String){}[0]
+    abstract fun set(kotlin/String, kotlin/String?) // com.anatero.kmp.settings/Store.set|set(kotlin.String;kotlin.String?){}[0]
+}
+
+final class <#A: kotlin/Any?> com.anatero.kmp.settings/StoreEntry { // com.anatero.kmp.settings/StoreEntry|null[0]
+    final val value // com.anatero.kmp.settings/StoreEntry.value|{}value[0]
+        final fun <get-value>(): kotlinx.coroutines.flow/StateFlow<#A> // com.anatero.kmp.settings/StoreEntry.value.<get-value>|<get-value>(){}[0]
+
+    final fun reset() // com.anatero.kmp.settings/StoreEntry.reset|reset(){}[0]
+    final fun set(#A) // com.anatero.kmp.settings/StoreEntry.set|set(1:0){}[0]
+}
+
+final class com.anatero.kmp.settings/SettingsStore : com.anatero.kmp.settings/Store { // com.anatero.kmp.settings/SettingsStore|null[0]
+    constructor <init>(com.russhwolf.settings/Settings, kotlin/String = ...) // com.anatero.kmp.settings/SettingsStore.<init>|<init>(com.russhwolf.settings.Settings;kotlin.String){}[0]
+
+    final fun get(kotlin/String): kotlin/String? // com.anatero.kmp.settings/SettingsStore.get|get(kotlin.String){}[0]
+    final fun observe(kotlin/String): kotlinx.coroutines.flow/StateFlow<kotlin/String?> // com.anatero.kmp.settings/SettingsStore.observe|observe(kotlin.String){}[0]
+    final fun set(kotlin/String, kotlin/String?) // com.anatero.kmp.settings/SettingsStore.set|set(kotlin.String;kotlin.String?){}[0]
+}
+
+final fun (com.anatero.kmp.settings/Store).com.anatero.kmp.settings/entry(kotlin/String, kotlin/Boolean): com.anatero.kmp.settings/StoreEntry<kotlin/Boolean> // com.anatero.kmp.settings/entry|entry@com.anatero.kmp.settings.Store(kotlin.String;kotlin.Boolean){}[0]
+final fun (com.anatero.kmp.settings/Store).com.anatero.kmp.settings/entry(kotlin/String, kotlin/String): com.anatero.kmp.settings/StoreEntry<kotlin/String> // com.anatero.kmp.settings/entry|entry@com.anatero.kmp.settings.Store(kotlin.String;kotlin.String){}[0]
+final fun <#A: kotlin/Any?> (com.anatero.kmp.settings/Store).com.anatero.kmp.settings/entry(kotlin/String, #A, kotlin/Function1<kotlin/String, #A?>, kotlin/Function1<#A, kotlin/String>): com.anatero.kmp.settings/StoreEntry<#A> // com.anatero.kmp.settings/entry|entry@com.anatero.kmp.settings.Store(kotlin.String;0:0;kotlin.Function1<kotlin.String,0:0?>;kotlin.Function1<0:0,kotlin.String>){0§<kotlin.Any?>}[0]
+final fun com.anatero.kmp.settings/MemoryStore(): com.anatero.kmp.settings/Store // com.anatero.kmp.settings/MemoryStore|MemoryStore(){}[0]
+
+// Targets: [ios]
+final fun com.anatero.kmp.settings/UserDefaultsStore(kotlin/String = ...): com.anatero.kmp.settings/Store // com.anatero.kmp.settings/UserDefaultsStore|UserDefaultsStore(kotlin.String){}[0]
+
+// Targets: [js, wasmJs]
+final fun com.anatero.kmp.settings/LocalStorageStore(kotlin/String = ...): com.anatero.kmp.settings/Store // com.anatero.kmp.settings/LocalStorageStore|LocalStorageStore(kotlin.String){}[0]

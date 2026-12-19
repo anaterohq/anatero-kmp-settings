@@ -1,0 +1,35 @@
+public final class com/anatero/kmp/settings/PrefsStoreKt {
+	public static final fun PrefsStore (Ljava/lang/String;Ljava/lang/String;)Lcom/anatero/kmp/settings/Store;
+	public static synthetic fun PrefsStore$default (Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/anatero/kmp/settings/Store;
+}
+
+public final class com/anatero/kmp/settings/SettingsStore : com/anatero/kmp/settings/Store {
+	public fun <init> (Lcom/russhwolf/settings/Settings;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/russhwolf/settings/Settings;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun get (Ljava/lang/String;)Ljava/lang/String;
+	public fun observe (Ljava/lang/String;)Lkotlinx/coroutines/flow/StateFlow;
+	public fun set (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class com/anatero/kmp/settings/SettingsStoreKt {
+	public static final fun MemoryStore ()Lcom/anatero/kmp/settings/Store;
+}
+
+public abstract interface class com/anatero/kmp/settings/Store {
+	public abstract fun get (Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun observe (Ljava/lang/String;)Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun set (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class com/anatero/kmp/settings/StoreEntry {
+	public final fun getValue ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun reset ()V
+	public final fun set (Ljava/lang/Object;)V
+}
+
+public final class com/anatero/kmp/settings/StoreEntryKt {
+	public static final fun entry (Lcom/anatero/kmp/settings/Store;Ljava/lang/String;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lcom/anatero/kmp/settings/StoreEntry;
+	public static final fun entry (Lcom/anatero/kmp/settings/Store;Ljava/lang/String;Ljava/lang/String;)Lcom/anatero/kmp/settings/StoreEntry;
+	public static final fun entry (Lcom/anatero/kmp/settings/Store;Ljava/lang/String;Z)Lcom/anatero/kmp/settings/StoreEntry;
+}
+
